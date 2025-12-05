@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Shooter Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 CUSTOM SHOOTER GAME</h1>
+            <div class="game-info">
+                <div class="score-container">
+                    <span class="label">SCORE:</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+                <div class="lives-container">
+                    <span class="label">LIVES:</span>
+                    <span id="lives" class="lives-value">3</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="1024" height="768"></canvas>
+            </div>
+            
+            <div class="controls">
+                <div class="controls-info">
+                    <h2>🎮 KONTROL PERMAINAN</h2>
+                    <div class="control-items">
+                        <div class="control-item">
+                            <span class="key">W A S D</span>
+                            <span class="desc">Gerakkan Karakter</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">SPACE</span>
+                            <span class="desc">Tembak Peluru</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">R</span>
+                            <span class="desc">Restart Game</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-objects">
+                    <h2>🎯 OBJEK PERMAINAN</h2>
+                    <div class="objects-grid">
+                        <div class="object-item">
+                            <div class="object-photo player-photo">
+                                <img src="iyas.png" alt="Player" onerror="handleGameObjectImageError(this, 'player')">
+                            </div>
+                            <span>iyas</span>
+                            <small>Player (ukuran 3/4)</small>
+                        </div>
+                        <div class="object-item">
+                            <div class="object-photo enemy-photo">
+                                <img src="alvaro crop.png" alt="Enemy" onerror="handleGameObjectImageError(this, 'enemy')">
+                            </div>
+                            <span>alvaro crop</span>
+                            <small>Musuh (ukuran 3/4, muncul 1.5x lebih sering)</small>
+                        </div>
+                        <div class="object-item">
+                            <div class="object-photo bomb-photo">
+                                <img src="bom.jpg" alt="Bomb" onerror="handleGameObjectImageError(this, 'bomb')">
+                            </div>
+                            <span>bom</span>
+                            <small>Bom (normal)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="instructions">
+                <p class="warning">⚠️ HATI-HATI DENGAN BOM! Tembak/tabrak bom mengurangi nyawa</p>
+                <p class="hint">💡 Fokus pada musuh, hindari bom. Nyawa habis = GAME OVER</p>
+            </div>
+            <p class="game-info-note">🎮 Player & Musuh ukuran 3/4 • Musuh muncul 1.5x lebih sering!</p>
+        </footer>
+    </div>
+
+    <!-- Hidden images for preloading -->
+    <div style="display: none;">
+        <img id="playerImg" src="iyas.png" alt="Player" onerror="handleImageError(this, 'player')">
+        <img id="enemyImg" src="alvaro crop.png" alt="Enemy" onerror="handleImageError(this, 'enemy')">
+        <img id="bombImg" src="bom.jpg" alt="Bomb" onerror="handleImageError(this, 'bomb')">
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function handleImageError(img, type) {
+            console.error(`Gambar ${type} gagal dimuat: ${img.src}`);
+            const defaultColors = {
+                player: '#10b981',
+                enemy: '#ef4444', 
+                bomb: '#f59e0b'
+            };
+            localStorage.setItem(`imageError_${type}`, defaultColors[type]);
+        }
+        
+        function handleGameObjectImageError(img, type) {
+            console.error(`Gambar ${type} untuk objek permainan gagal dimuat`);
+            const parent = img.parentElement;
+            parent.classList.add('fallback');
+            parent.innerHTML = '';
+            
+            // Tambahkan teks fallback
+            const text = document.createElement('span');
+            text.className = 'fallback-text';
+            text.textContent = type === 'player' ? 'P' : type === 'enemy' ? 'M' : '!';
+            parent.appendChild(text);
+        }
+    </script>
+</body>
+</html>
